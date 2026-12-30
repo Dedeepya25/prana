@@ -1,0 +1,6149 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PRANA API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/auth/verify-contact/send": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Send Verification Code",
+        "description": "Send a short-lived registration verification code.",
+        "operationId": "send_verification_code_api_auth_verify_contact_send_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationSendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationSendResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/verify-contact/confirm": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Confirm Verification Code",
+        "description": "Confirm a registration code and issue a one-time verification token.",
+        "operationId": "confirm_verification_code_api_auth_verify_contact_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationConfirmRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationConfirmResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Register",
+        "description": "Register a new patient account (rate-limited 10/min/IP).",
+        "operationId": "register_api_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "description": "Authenticate user, issue access token, and set HttpOnly refresh cookie (5/min/IP).",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Refresh",
+        "description": "Rotate refresh token and issue a new access token.",
+        "operationId": "refresh_api_auth_refresh_post",
+        "parameters": [
+          {
+            "name": "refresh_token",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Refresh Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "description": "Revoke refresh token and clear refresh cookie.",
+        "operationId": "logout_api_auth_logout_post",
+        "parameters": [
+          {
+            "name": "refresh_token",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Refresh Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "description": "Return current authenticated user profile and onboarding status.",
+        "operationId": "me_api_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Get Settings Route",
+        "description": "Return the owner's persisted settings.",
+        "operationId": "get_settings_route_api_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsPayload"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "settings"
+        ],
+        "summary": "Update Settings Route",
+        "description": "Update the owner's persisted settings.",
+        "operationId": "update_settings_route_api_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsPayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/push/vapid-public-key": {
+      "get": {
+        "tags": [
+          "push"
+        ],
+        "summary": "Get Vapid Public Key",
+        "description": "Return configured VAPID public key.",
+        "operationId": "get_vapid_public_key_api_push_vapid_public_key_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VapidPublicKeyResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/push/subscribe": {
+      "post": {
+        "tags": [
+          "push"
+        ],
+        "summary": "Subscribe Push",
+        "description": "Register or update an idempotent browser push subscription.",
+        "operationId": "subscribe_push_api_push_subscribe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushSubscribeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "push"
+        ],
+        "summary": "Unsubscribe Push",
+        "description": "Remove an owner's browser push subscription.",
+        "operationId": "unsubscribe_push_api_push_subscribe_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushUnsubscribeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/push/test": {
+      "post": {
+        "tags": [
+          "push"
+        ],
+        "summary": "Send Test Push",
+        "description": "Send a test push to the owner's persisted subscriptions.",
+        "operationId": "send_test_push_api_push_test_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushTestResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/documents/precheck": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Precheck Document",
+        "description": "Run image quality precheck without storing the file (stub).",
+        "operationId": "precheck_document_api_documents_precheck_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_precheck_document_api_documents_precheck_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentPrecheckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/documents": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Upload Document",
+        "description": "Upload a document for OCR processing (stub).",
+        "operationId": "upload_document_api_documents_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_document_api_documents_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "List Documents",
+        "description": "List owner's uploaded documents (stub).",
+        "operationId": "list_documents_api_documents_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "doc_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Doc Type"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DocumentListItem"
+                  },
+                  "title": "Response List Documents Api Documents Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{document_id}": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Get Document Detail",
+        "description": "Return OCR result for a document (stub).",
+        "operationId": "get_document_detail_api_documents__document_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Delete Document",
+        "description": "Delete document, records, lab values, and linked reminders (stub).",
+        "operationId": "delete_document_api_documents__document_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{document_id}/file": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Get Document File",
+        "description": "Stream decrypted original document page as PNG (stub).",
+        "operationId": "get_document_file_api_documents__document_id__file_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "image/png": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{document_id}/confirm": {
+      "put": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Confirm Document",
+        "description": "Confirm reviewed OCR results (stub).",
+        "operationId": "confirm_document_api_documents__document_id__confirm_put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentConfirmResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{document_id}/retry": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Retry Document Ocr",
+        "description": "Re-run OCR on a document (stub).",
+        "operationId": "retry_document_ocr_api_documents__document_id__retry_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DocumentRetryRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{document_id}/manual": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Switch Document Manual",
+        "description": "Switch document to assisted manual entry (stub).",
+        "operationId": "switch_document_manual_api_documents__document_id__manual_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documents/{document_id}/original": {
+      "delete": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Delete Document Original",
+        "description": "Delete encrypted original file while keeping confirmed records (stub).",
+        "operationId": "delete_document_original_api_documents__document_id__original_delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/records": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "List Records",
+        "description": "List confirmed records owned by the current user.",
+        "operationId": "list_records_api_records_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_RecordItem_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/records/{record_id}": {
+      "get": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Get Record",
+        "operationId": "get_record_api_records__record_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Update Record",
+        "operationId": "update_record_api_records__record_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "records"
+        ],
+        "summary": "Delete Record",
+        "operationId": "delete_record_api_records__record_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Record Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/labs/tests": {
+      "get": {
+        "tags": [
+          "labs"
+        ],
+        "summary": "List Lab Tests",
+        "description": "List confirmed distinct lab tests for the owner.",
+        "operationId": "list_lab_tests_api_labs_tests_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabTestSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Lab Tests Api Labs Tests Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/labs/reports": {
+      "get": {
+        "tags": [
+          "labs"
+        ],
+        "summary": "List Lab Reports",
+        "description": "List confirmed lab report documents.",
+        "operationId": "list_lab_reports_api_labs_reports_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabReportSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Lab Reports Api Labs Reports Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/labs/{test_key}": {
+      "get": {
+        "tags": [
+          "labs"
+        ],
+        "summary": "Get Lab Trend",
+        "description": "Return a confirmed lab test time series.",
+        "operationId": "get_lab_trend_api_labs__test_key__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "test_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabTrendResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/home/summary": {
+      "get": {
+        "tags": [
+          "home"
+        ],
+        "summary": "Get Home Summary",
+        "description": "Return persisted home dashboard summary and readiness.",
+        "operationId": "get_home_summary_api_home_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeSummaryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/insights": {
+      "get": {
+        "tags": [
+          "home"
+        ],
+        "summary": "Get Insights",
+        "description": "Return at most five neutral, source-linked rule-based insights.",
+        "operationId": "get_insights_api_insights_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InsightItem"
+                  },
+                  "type": "array",
+                  "title": "Response Get Insights Api Insights Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/reminders/plans": {
+      "get": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "List Reminder Plans",
+        "description": "List active reminder plans for the owner.",
+        "operationId": "list_reminder_plans_api_reminders_plans_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReminderPlanOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Reminder Plans Api Reminders Plans Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Create Reminder Plans",
+        "description": "Create one or more persisted reminder plans.",
+        "operationId": "create_reminder_plans_api_reminders_plans_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/ReminderPlanIn"
+                },
+                "type": "array",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReminderPlanOut"
+                  },
+                  "type": "array",
+                  "title": "Response Create Reminder Plans Api Reminders Plans Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/reminders/plans/{plan_id}": {
+      "put": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Update Reminder Plan",
+        "description": "Replace a reminder plan and its time slots.",
+        "operationId": "update_reminder_plan_api_reminders_plans__plan_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReminderPlanIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderPlanOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Delete Reminder Plan",
+        "description": "Soft-stop an owner's reminder plan.",
+        "operationId": "delete_reminder_plan_api_reminders_plans__plan_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "plan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plan Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reminders/today": {
+      "get": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Get Today Reminders",
+        "description": "Return persisted/synthesized scheduled doses for the target date.",
+        "operationId": "get_today_reminders_api_reminders_today_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemindersTodayResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reminders/doses/{dose_id}/action": {
+      "post": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Act On Dose",
+        "description": "Mark an owner's dose taken, snoozed, or skipped.",
+        "operationId": "act_on_dose_api_reminders_doses__dose_id__action_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dose_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dose Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoseActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoseActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reminders/adherence": {
+      "get": {
+        "tags": [
+          "reminders"
+        ],
+        "summary": "Get Adherence",
+        "description": "Return dose adherence counts over the requested window.",
+        "operationId": "get_adherence_api_reminders_adherence_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 1,
+              "default": 7,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdherenceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/guidance/conditions": {
+      "get": {
+        "tags": [
+          "guidance"
+        ],
+        "summary": "List Guidance Conditions",
+        "description": "Return available first-aid guidance conditions.",
+        "operationId": "list_guidance_conditions_api_guidance_conditions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GuidanceConditionSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Guidance Conditions Api Guidance Conditions Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/profile": {
+      "get": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Get Emergency Profile",
+        "description": "Return owner's emergency profile.",
+        "operationId": "get_emergency_profile_api_emergency_profile_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyProfilePayload"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Put Emergency Profile",
+        "description": "Upsert owner's emergency profile.",
+        "operationId": "put_emergency_profile_api_emergency_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmergencyProfilePayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyProfilePayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/preview": {
+      "get": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Get Emergency Preview",
+        "description": "Preview exact public emergency payload using the same serializer.",
+        "operationId": "get_emergency_preview_api_emergency_preview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicEmergencyResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/contacts": {
+      "get": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "List Emergency Contacts",
+        "description": "List owner's emergency contacts.",
+        "operationId": "list_emergency_contacts_api_emergency_contacts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EmergencyContactOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Emergency Contacts Api Emergency Contacts Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Create Emergency Contact",
+        "description": "Create an emergency contact (max 2).",
+        "operationId": "create_emergency_contact_api_emergency_contacts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmergencyContactIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyContactOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/contacts/{contact_id}": {
+      "put": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Update Emergency Contact",
+        "description": "Update an owned emergency contact.",
+        "operationId": "update_emergency_contact_api_emergency_contacts__contact_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "contact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Contact Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmergencyContactIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyContactOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Delete Emergency Contact",
+        "description": "Delete an owned emergency contact.",
+        "operationId": "delete_emergency_contact_api_emergency_contacts__contact_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "contact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Contact Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/emergency/qr": {
+      "get": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Get Emergency Qr",
+        "description": "Return active QR metadata and PNG base64; audit qr_downloaded if download=1.",
+        "operationId": "get_emergency_qr_api_emergency_qr_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Download"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QrStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Create Emergency Qr",
+        "description": "Create an emergency QR token if none exists.",
+        "operationId": "create_emergency_qr_api_emergency_qr_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QrStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/emergency/qr/rotate": {
+      "post": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Rotate Emergency Qr",
+        "description": "Rotate the active emergency QR token.",
+        "operationId": "rotate_emergency_qr_api_emergency_qr_rotate_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QrRotateResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/test-alert": {
+      "post": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Send Test Alert",
+        "description": "Trigger a test alert to the owner's configured emergency contacts.",
+        "operationId": "send_test_alert_api_emergency_test_alert_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestAlertResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/suggestions": {
+      "get": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "List Emergency Suggestions",
+        "description": "List pending emergency profile suggestions.",
+        "operationId": "list_emergency_suggestions_api_emergency_suggestions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EmergencySuggestionItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Emergency Suggestions Api Emergency Suggestions Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/emergency/suggestions/{suggestion_id}/approve": {
+      "post": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Approve Emergency Suggestion",
+        "description": "Approve an emergency profile suggestion.",
+        "operationId": "approve_emergency_suggestion_api_emergency_suggestions__suggestion_id__approve_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "suggestion_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suggestion Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/emergency/suggestions/{suggestion_id}/dismiss": {
+      "post": {
+        "tags": [
+          "emergency"
+        ],
+        "summary": "Dismiss Emergency Suggestion",
+        "description": "Dismiss an emergency profile suggestion.",
+        "operationId": "dismiss_emergency_suggestion_api_emergency_suggestions__suggestion_id__dismiss_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "suggestion_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suggestion Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuggestionActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/emergency/{token}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Get Public Emergency",
+        "description": "Return fixed public emergency view for an active QR token without login.",
+        "operationId": "get_public_emergency_api_public_emergency__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicEmergencyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/emergency/{token}/scan": {
+      "post": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Trigger Public Emergency Scan",
+        "description": "Trigger scan alert email on first emergency page load (respects 10-min cooldown).",
+        "operationId": "trigger_public_emergency_scan_api_public_emergency__token__scan_post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanAlertResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/emergency/{token}/retry-alert": {
+      "post": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Retry Public Emergency Alert",
+        "description": "Retry a failed scan alert.",
+        "operationId": "retry_public_emergency_alert_api_public_emergency__token__retry_alert_post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanAlertResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shares": {
+      "get": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "List Share Links",
+        "description": "List owner's doctor share links.",
+        "operationId": "list_share_links_api_shares_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ShareListItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Share Links Api Shares Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Create Share Link",
+        "description": "Create a scoped doctor share link for confirmed records.",
+        "operationId": "create_share_link_api_shares_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/shares/{share_id}": {
+      "delete": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Revoke Share Link",
+        "description": "Revoke a doctor share link immediately.",
+        "operationId": "revoke_share_link_api_shares__share_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "share_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Share Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/share/{token}": {
+      "get": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Get Public Share",
+        "description": "Public doctor view for a scoped, active share link (unauthenticated).",
+        "operationId": "get_public_share_api_public_share__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicShareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "List Audit Logs",
+        "description": "List owner's audit history entries.",
+        "operationId": "list_audit_logs_api_audit_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Event Type"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResponse_AuditLogItem_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit/export.csv": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "Export Audit Csv",
+        "description": "Export owner's audit history as CSV.",
+        "operationId": "export_audit_csv_api_audit_export_csv_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Event Type"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/csv": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "description": "Liveness check endpoint.",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "description": "Liveness check endpoint.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdherenceResponse": {
+        "properties": {
+          "taken": {
+            "type": "integer",
+            "title": "Taken"
+          },
+          "due": {
+            "type": "integer",
+            "title": "Due"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taken",
+          "due",
+          "days"
+        ],
+        "title": "AdherenceResponse",
+        "description": "GET /api/reminders/adherence response."
+      },
+      "AsNeededItem": {
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "title": "Plan Id"
+          },
+          "drug_name": {
+            "type": "string",
+            "title": "Drug Name"
+          },
+          "dose_text": {
+            "type": "string",
+            "title": "Dose Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan_id",
+          "drug_name",
+          "dose_text"
+        ],
+        "title": "AsNeededItem",
+        "description": "As-needed medication item for GET /api/reminders/today."
+      },
+      "AuditLogItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "event_type": {
+            "type": "string",
+            "title": "Event Type"
+          },
+          "actor_type": {
+            "type": "string",
+            "title": "Actor Type"
+          },
+          "actor_label": {
+            "type": "string",
+            "title": "Actor Label"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "ip_prefix": {
+            "type": "string",
+            "title": "Ip Prefix"
+          },
+          "result": {
+            "type": "string",
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "event_type",
+          "actor_type",
+          "actor_label",
+          "details",
+          "ip_prefix",
+          "result"
+        ],
+        "title": "AuditLogItem",
+        "description": "GET /api/audit item."
+      },
+      "Body_precheck_document_api_documents_precheck_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_precheck_document_api_documents_precheck_post"
+      },
+      "Body_upload_document_api_documents_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "doc_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "prescription",
+              "lab_report"
+            ],
+            "title": "Doc Type",
+            "default": "auto"
+          },
+          "handwritten": {
+            "type": "boolean",
+            "title": "Handwritten",
+            "default": false
+          },
+          "handwriting_consent": {
+            "type": "boolean",
+            "title": "Handwriting Consent",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_document_api_documents_post"
+      },
+      "ConfirmedRecordSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "record_type": {
+            "type": "string",
+            "title": "Record Type"
+          },
+          "record_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "record_type"
+        ],
+        "title": "ConfirmedRecordSummary",
+        "description": "Confirmed record summary returned by PUT /api/documents/{id}/confirm (PROVISIONAL)."
+      },
+      "DocumentConfirmRequest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type"
+          },
+          "page_count": {
+            "type": "integer",
+            "title": "Page Count"
+          },
+          "ocr_method": {
+            "type": "string",
+            "title": "Ocr Method"
+          },
+          "is_handwritten": {
+            "type": "boolean",
+            "title": "Is Handwritten"
+          },
+          "header": {
+            "$ref": "#/components/schemas/OcrHeader"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OcrPrescriptionItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "lab_items": {
+            "items": {
+              "$ref": "#/components/schemas/OcrLabItem"
+            },
+            "type": "array",
+            "title": "Lab Items"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "checked_all": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked All"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "doc_type",
+          "page_count",
+          "ocr_method",
+          "is_handwritten",
+          "header",
+          "items",
+          "lab_items",
+          "warnings"
+        ],
+        "title": "DocumentConfirmRequest",
+        "description": "PUT /api/documents/{id}/confirm request body."
+      },
+      "DocumentConfirmResponse": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/ConfirmedRecordSummary"
+            },
+            "type": "array",
+            "title": "Records"
+          },
+          "reminder_defaults": {
+            "items": {
+              "$ref": "#/components/schemas/ReminderDefaultItem"
+            },
+            "type": "array",
+            "title": "Reminder Defaults"
+          },
+          "suggestions_created": {
+            "type": "integer",
+            "title": "Suggestions Created"
+          }
+        },
+        "type": "object",
+        "required": [
+          "records",
+          "reminder_defaults",
+          "suggestions_created"
+        ],
+        "title": "DocumentConfirmResponse",
+        "description": "PUT /api/documents/{id}/confirm response."
+      },
+      "DocumentDetailResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type"
+          },
+          "page_count": {
+            "type": "integer",
+            "title": "Page Count"
+          },
+          "ocr_method": {
+            "type": "string",
+            "title": "Ocr Method"
+          },
+          "is_handwritten": {
+            "type": "boolean",
+            "title": "Is Handwritten"
+          },
+          "header": {
+            "$ref": "#/components/schemas/OcrHeader"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OcrPrescriptionItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "lab_items": {
+            "items": {
+              "$ref": "#/components/schemas/OcrLabItem"
+            },
+            "type": "array",
+            "title": "Lab Items"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "doc_type",
+          "page_count",
+          "ocr_method",
+          "is_handwritten",
+          "header",
+          "items",
+          "lab_items",
+          "warnings"
+        ],
+        "title": "DocumentDetailResponse",
+        "description": "GET /api/documents/{id} and POST /api/documents/{id}/manual response."
+      },
+      "DocumentListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "title": "Uploaded At"
+          },
+          "flagged_count": {
+            "type": "integer",
+            "title": "Flagged Count"
+          },
+          "original_retained": {
+            "type": "boolean",
+            "title": "Original Retained"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "filename",
+          "doc_type",
+          "status",
+          "uploaded_at",
+          "flagged_count",
+          "original_retained"
+        ],
+        "title": "DocumentListItem",
+        "description": "GET /api/documents item."
+      },
+      "DocumentPrecheckResponse": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/PrecheckIssue"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "tips": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tips"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "issues",
+          "tips"
+        ],
+        "title": "DocumentPrecheckResponse",
+        "description": "POST /api/documents/precheck response."
+      },
+      "DocumentRetryRequest": {
+        "properties": {
+          "handwritten": {
+            "type": "boolean",
+            "title": "Handwritten",
+            "default": false
+          },
+          "handwriting_consent": {
+            "type": "boolean",
+            "title": "Handwriting Consent",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "DocumentRetryRequest",
+        "description": "POST /api/documents/{id}/retry optional request body."
+      },
+      "DocumentUploadResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "ocr_method": {
+            "type": "string",
+            "title": "Ocr Method"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "ocr_method"
+        ],
+        "title": "DocumentUploadResponse",
+        "description": "POST /api/documents and POST /api/documents/{id}/retry accepted response."
+      },
+      "DoseActionRequest": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "taken",
+              "snooze",
+              "skip"
+            ],
+            "title": "Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "DoseActionRequest",
+        "description": "POST /api/reminders/doses/{id}/action request body."
+      },
+      "DoseActionResponse": {
+        "properties": {
+          "dose_id": {
+            "type": "string",
+            "title": "Dose Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "snoozed_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snoozed Until"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dose_id",
+          "status"
+        ],
+        "title": "DoseActionResponse",
+        "description": "POST /api/reminders/doses/{id}/action response (PROVISIONAL)."
+      },
+      "EmergencyConditionItem": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "guidance_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guidance Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "title": "EmergencyConditionItem",
+        "description": "Patient condition entry with optional guidance key."
+      },
+      "EmergencyContactIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "relation": {
+            "type": "string",
+            "title": "Relation"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "telegram_chat_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telegram Chat Id"
+          },
+          "position": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Position",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "relation",
+          "email"
+        ],
+        "title": "EmergencyContactIn",
+        "description": "POST / PUT /api/emergency/contacts request body (PROVISIONAL)."
+      },
+      "EmergencyContactOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "relation": {
+            "type": "string",
+            "title": "Relation"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "telegram_chat_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telegram Chat Id"
+          },
+          "position": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Position",
+            "default": 1
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "relation",
+          "email",
+          "id"
+        ],
+        "title": "EmergencyContactOut",
+        "description": "Emergency contact response item (PROVISIONAL)."
+      },
+      "EmergencyGuidanceItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "look_for": {
+            "type": "string",
+            "title": "Look For"
+          },
+          "do": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Do"
+          },
+          "dont": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dont"
+          },
+          "call_108_if": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Call 108 If"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "display_name",
+          "look_for",
+          "do",
+          "dont",
+          "call_108_if",
+          "reviewed"
+        ],
+        "title": "EmergencyGuidanceItem",
+        "description": "First-aid Do/Don't guidance card."
+      },
+      "EmergencyHeadline": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "text"
+        ],
+        "title": "EmergencyHeadline",
+        "description": "Headline condition banner on the public emergency view."
+      },
+      "EmergencyMedicationItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "dose": {
+            "type": "string",
+            "title": "Dose"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "dose"
+        ],
+        "title": "EmergencyMedicationItem",
+        "description": "Critical medication summary for emergency responders."
+      },
+      "EmergencyNumbers": {
+        "properties": {
+          "general": {
+            "type": "string",
+            "title": "General"
+          },
+          "ambulance": {
+            "type": "string",
+            "title": "Ambulance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "general",
+          "ambulance"
+        ],
+        "title": "EmergencyNumbers",
+        "description": "Local emergency helpline numbers."
+      },
+      "EmergencyProfilePayload": {
+        "properties": {
+          "blood_group": {
+            "type": "string",
+            "enum": [
+              "A+",
+              "A-",
+              "B+",
+              "B-",
+              "AB+",
+              "AB-",
+              "O+",
+              "O-",
+              "unknown"
+            ],
+            "title": "Blood Group"
+          },
+          "allergies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Allergies"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/EmergencyConditionItem"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Conditions"
+          },
+          "headline_condition_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headline Condition Key"
+          },
+          "critical_medications": {
+            "items": {
+              "$ref": "#/components/schemas/EmergencyMedicationItem"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Critical Medications"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Notes",
+            "default": ""
+          },
+          "notify_on_scan": {
+            "type": "boolean",
+            "title": "Notify On Scan",
+            "default": true
+          },
+          "profile_updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "blood_group"
+        ],
+        "title": "EmergencyProfilePayload",
+        "description": "GET / PUT /api/emergency/profile payload (PROVISIONAL)."
+      },
+      "EmergencySuggestionItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "payload",
+          "reason",
+          "created_at"
+        ],
+        "title": "EmergencySuggestionItem",
+        "description": "GET /api/emergency/suggestions item."
+      },
+      "GuidanceConditionSummary": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "headline": {
+            "type": "string",
+            "title": "Headline"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "display_name",
+          "headline",
+          "available"
+        ],
+        "title": "GuidanceConditionSummary",
+        "description": "GET /api/guidance/conditions item."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HomeCounts": {
+        "properties": {
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "confirmed_records": {
+            "type": "integer",
+            "title": "Confirmed Records"
+          },
+          "needs_review": {
+            "type": "integer",
+            "title": "Needs Review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "documents",
+          "confirmed_records",
+          "needs_review"
+        ],
+        "title": "HomeCounts",
+        "description": "Document and record counts."
+      },
+      "HomeSummaryResponse": {
+        "properties": {
+          "counts": {
+            "$ref": "#/components/schemas/HomeCounts"
+          },
+          "lab_overview": {
+            "$ref": "#/components/schemas/LabOverview"
+          },
+          "readiness": {
+            "$ref": "#/components/schemas/ReadinessSummary"
+          },
+          "pending_suggestions": {
+            "type": "integer",
+            "title": "Pending Suggestions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "counts",
+          "lab_overview",
+          "readiness",
+          "pending_suggestions"
+        ],
+        "title": "HomeSummaryResponse",
+        "description": "GET /api/home/summary response."
+      },
+      "InsightItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "attention"
+            ],
+            "title": "Severity"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "link": {
+            "type": "string",
+            "title": "Link"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "text",
+          "link"
+        ],
+        "title": "InsightItem",
+        "description": "GET /api/insights item."
+      },
+      "LabOverview": {
+        "properties": {
+          "within_range": {
+            "type": "integer",
+            "title": "Within Range"
+          },
+          "out_of_range": {
+            "type": "integer",
+            "title": "Out Of Range"
+          },
+          "tests_with_history": {
+            "type": "integer",
+            "title": "Tests With History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "within_range",
+          "out_of_range",
+          "tests_with_history"
+        ],
+        "title": "LabOverview",
+        "description": "Lab range summary counts."
+      },
+      "LabPointSummary": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "flag": {
+            "type": "string",
+            "title": "Flag"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "date",
+          "flag"
+        ],
+        "title": "LabPointSummary",
+        "description": "Latest or previous lab snapshot."
+      },
+      "LabReportKeyTest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "unit"
+        ],
+        "title": "LabReportKeyTest",
+        "description": "Key test preview inside a lab report summary."
+      },
+      "LabReportSummary": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "report_name": {
+            "type": "string",
+            "title": "Report Name"
+          },
+          "key_tests": {
+            "items": {
+              "$ref": "#/components/schemas/LabReportKeyTest"
+            },
+            "type": "array",
+            "title": "Key Tests"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_id",
+          "date",
+          "report_name",
+          "key_tests",
+          "status"
+        ],
+        "title": "LabReportSummary",
+        "description": "GET /api/labs/reports item."
+      },
+      "LabSeriesPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "flag": {
+            "type": "string",
+            "title": "Flag"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "value",
+          "flag",
+          "document_id"
+        ],
+        "title": "LabSeriesPoint",
+        "description": "Single point on a lab trend chart."
+      },
+      "LabTestSummary": {
+        "properties": {
+          "test_key": {
+            "type": "string",
+            "title": "Test Key"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "latest_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Latest Value"
+          },
+          "latest_unit": {
+            "type": "string",
+            "title": "Latest Unit"
+          },
+          "latest_flag": {
+            "type": "string",
+            "title": "Latest Flag"
+          },
+          "latest_date": {
+            "type": "string",
+            "title": "Latest Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_key",
+          "display_name",
+          "count",
+          "latest_value",
+          "latest_unit",
+          "latest_flag",
+          "latest_date"
+        ],
+        "title": "LabTestSummary",
+        "description": "GET /api/labs/tests item."
+      },
+      "LabTrendResponse": {
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "ref_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Low"
+          },
+          "ref_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref High"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/LabPointSummary"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LabPointSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/LabSeriesPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_name",
+          "unit",
+          "latest",
+          "points"
+        ],
+        "title": "LabTrendResponse",
+        "description": "GET /api/labs/{test_key} response."
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "POST /api/auth/login request body."
+      },
+      "LoginResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "LoginResponse",
+        "description": "POST /api/auth/login response body."
+      },
+      "MeResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "date_of_birth": {
+            "type": "string",
+            "format": "date",
+            "title": "Date Of Birth"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "onboarding": {
+            "$ref": "#/components/schemas/OnboardingStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "email",
+          "date_of_birth",
+          "age",
+          "phone",
+          "onboarding"
+        ],
+        "title": "MeResponse",
+        "description": "GET /api/me response body."
+      },
+      "MealTimes": {
+        "properties": {
+          "breakfast": {
+            "type": "string",
+            "title": "Breakfast"
+          },
+          "lunch": {
+            "type": "string",
+            "title": "Lunch"
+          },
+          "dinner": {
+            "type": "string",
+            "title": "Dinner"
+          },
+          "bedtime": {
+            "type": "string",
+            "title": "Bedtime"
+          }
+        },
+        "type": "object",
+        "required": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "bedtime"
+        ],
+        "title": "MealTimes",
+        "description": "User meal anchor times."
+      },
+      "NormalizedBox": {
+        "properties": {
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "w": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "W"
+          },
+          "h": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "H"
+          }
+        },
+        "type": "object",
+        "title": "NormalizedBox",
+        "description": "Normalized 0-1 bounding box on a document page."
+      },
+      "OcrFieldValue": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "flagged": {
+            "type": "boolean",
+            "title": "Flagged"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "extracted",
+              "needs_review",
+              "not_specified"
+            ],
+            "title": "Status",
+            "default": "extracted"
+          },
+          "suggestion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestion"
+          },
+          "box": {
+            "$ref": "#/components/schemas/NormalizedBox"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "confidence",
+          "flagged",
+          "box"
+        ],
+        "title": "OcrFieldValue",
+        "description": "OCR-extracted field with confidence, flag, and optional bounding box."
+      },
+      "OcrHeader": {
+        "properties": {
+          "record_date": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "doctor_name": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "clinic_name": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "record_date",
+          "doctor_name",
+          "clinic_name"
+        ],
+        "title": "OcrHeader",
+        "description": "Document header fields."
+      },
+      "OcrLabItem": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "test_name": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "value": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "ref_range": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "flag": {
+            "type": "string",
+            "title": "Flag"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "test_name",
+          "value",
+          "unit",
+          "ref_range",
+          "flag"
+        ],
+        "title": "OcrLabItem",
+        "description": "Extracted lab result item."
+      },
+      "OcrPrescriptionFields": {
+        "properties": {
+          "drug_name": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "strength": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "frequency": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "duration": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/OcrFieldValue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "drug_name",
+          "strength",
+          "frequency",
+          "duration",
+          "timing"
+        ],
+        "title": "OcrPrescriptionFields",
+        "description": "Whitelisted prescription item fields."
+      },
+      "OcrPrescriptionItem": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "kind": {
+            "type": "string",
+            "const": "prescription_item",
+            "title": "Kind"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/OcrPrescriptionFields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "kind",
+          "fields"
+        ],
+        "title": "OcrPrescriptionItem",
+        "description": "Extracted prescription item."
+      },
+      "OnboardingStatus": {
+        "properties": {
+          "document": {
+            "type": "boolean",
+            "title": "Document"
+          },
+          "profile": {
+            "type": "boolean",
+            "title": "Profile"
+          },
+          "contact": {
+            "type": "boolean",
+            "title": "Contact"
+          },
+          "qr": {
+            "type": "boolean",
+            "title": "Qr"
+          },
+          "reminders": {
+            "type": "boolean",
+            "title": "Reminders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document",
+          "profile",
+          "contact",
+          "qr",
+          "reminders"
+        ],
+        "title": "OnboardingStatus",
+        "description": "Onboarding checklist flags for GET /api/me."
+      },
+      "PaginatedResponse_AuditLogItem_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditLogItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "PaginatedResponse[AuditLogItem]"
+      },
+      "PaginatedResponse_RecordItem_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecordItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "PaginatedResponse[RecordItem]"
+      },
+      "PrecheckIssue": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "blurry",
+              "dark",
+              "glare",
+              "small",
+              "cut_off",
+              "skewed"
+            ],
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "PrecheckIssue",
+        "description": "Image quality pre-check issue."
+      },
+      "PublicEmergencyContact": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "relation": {
+            "type": "string",
+            "title": "Relation"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "relation",
+          "phone"
+        ],
+        "title": "PublicEmergencyContact",
+        "description": "Publicly visible emergency contact (no email or Telegram ID)."
+      },
+      "PublicEmergencyResponse": {
+        "properties": {
+          "first_name": {
+            "type": "string",
+            "title": "First Name"
+          },
+          "surname_initial": {
+            "type": "string",
+            "title": "Surname Initial"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "blood_group": {
+            "type": "string",
+            "title": "Blood Group"
+          },
+          "blood_group_note": {
+            "type": "string",
+            "title": "Blood Group Note"
+          },
+          "headline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmergencyHeadline"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allergies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allergies"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/EmergencyConditionItem"
+            },
+            "type": "array",
+            "title": "Conditions"
+          },
+          "medications": {
+            "items": {
+              "$ref": "#/components/schemas/EmergencyMedicationItem"
+            },
+            "type": "array",
+            "title": "Medications"
+          },
+          "guidance": {
+            "items": {
+              "$ref": "#/components/schemas/EmergencyGuidanceItem"
+            },
+            "type": "array",
+            "title": "Guidance"
+          },
+          "contacts": {
+            "items": {
+              "$ref": "#/components/schemas/PublicEmergencyContact"
+            },
+            "type": "array",
+            "title": "Contacts"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "emergency_numbers": {
+            "$ref": "#/components/schemas/EmergencyNumbers"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "entered_by": {
+            "type": "string",
+            "title": "Entered By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first_name",
+          "surname_initial",
+          "age",
+          "blood_group",
+          "blood_group_note",
+          "allergies",
+          "conditions",
+          "medications",
+          "guidance",
+          "contacts",
+          "notes",
+          "emergency_numbers",
+          "updated_at",
+          "entered_by"
+        ],
+        "title": "PublicEmergencyResponse",
+        "description": "Fixed public emergency response model shared by /public/emergency/{token} and /emergency/preview."
+      },
+      "PublicShareLabSeries": {
+        "properties": {
+          "test_key": {
+            "type": "string",
+            "title": "Test Key"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "ref_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Low"
+          },
+          "ref_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref High"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/LabSeriesPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_key",
+          "display_name",
+          "unit",
+          "points"
+        ],
+        "title": "PublicShareLabSeries",
+        "description": "Lab series inside GET /api/public/share/{token} (PROVISIONAL)."
+      },
+      "PublicShareResponse": {
+        "properties": {
+          "first_name": {
+            "type": "string",
+            "title": "First Name"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "expires_at": {
+            "type": "string",
+            "title": "Expires At"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/RecordItem"
+            },
+            "type": "array",
+            "title": "Records"
+          },
+          "lab_series": {
+            "items": {
+              "$ref": "#/components/schemas/PublicShareLabSeries"
+            },
+            "type": "array",
+            "title": "Lab Series"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first_name",
+          "age",
+          "expires_at",
+          "records",
+          "lab_series"
+        ],
+        "title": "PublicShareResponse",
+        "description": "GET /api/public/share/{token} response."
+      },
+      "PushSubscribeRequest": {
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Endpoint"
+          },
+          "keys": {
+            "$ref": "#/components/schemas/PushSubscriptionKeys"
+          },
+          "user_agent": {
+            "type": "string",
+            "maxLength": 512,
+            "title": "User Agent",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "endpoint",
+          "keys"
+        ],
+        "title": "PushSubscribeRequest",
+        "description": "POST /api/push/subscribe request body."
+      },
+      "PushSubscriptionKeys": {
+        "properties": {
+          "p256dh": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "P256Dh"
+          },
+          "auth": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Auth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "p256dh",
+          "auth"
+        ],
+        "title": "PushSubscriptionKeys",
+        "description": "Web Push encryption keys."
+      },
+      "PushTestResponse": {
+        "properties": {
+          "sent": {
+            "type": "integer",
+            "title": "Sent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sent"
+        ],
+        "title": "PushTestResponse",
+        "description": "POST /api/push/test response (PROVISIONAL)."
+      },
+      "PushUnsubscribeRequest": {
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Endpoint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "endpoint"
+        ],
+        "title": "PushUnsubscribeRequest",
+        "description": "DELETE /api/push/subscribe request body."
+      },
+      "QrRotateResponse": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "qr_png_base64": {
+            "type": "string",
+            "title": "Qr Png Base64"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "qr_png_base64"
+        ],
+        "title": "QrRotateResponse",
+        "description": "POST /api/emergency/qr/rotate response."
+      },
+      "QrStatusResponse": {
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "last_scanned_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Scanned At"
+          },
+          "scan_count": {
+            "type": "integer",
+            "title": "Scan Count"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "qr_png_base64": {
+            "type": "string",
+            "title": "Qr Png Base64"
+          }
+        },
+        "type": "object",
+        "required": [
+          "active",
+          "created_at",
+          "scan_count",
+          "url",
+          "qr_png_base64"
+        ],
+        "title": "QrStatusResponse",
+        "description": "GET / POST /api/emergency/qr response."
+      },
+      "ReadinessSummary": {
+        "properties": {
+          "profile": {
+            "type": "boolean",
+            "title": "Profile"
+          },
+          "contact": {
+            "type": "boolean",
+            "title": "Contact"
+          },
+          "qr": {
+            "type": "boolean",
+            "title": "Qr"
+          },
+          "medications": {
+            "type": "boolean",
+            "title": "Medications"
+          },
+          "done": {
+            "type": "integer",
+            "title": "Done"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "profile",
+          "contact",
+          "qr",
+          "medications",
+          "done",
+          "total"
+        ],
+        "title": "ReadinessSummary",
+        "description": "Emergency & medication readiness checklist."
+      },
+      "RecordItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "record_type": {
+            "type": "string",
+            "title": "Record Type"
+          },
+          "record_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Date"
+          },
+          "doctor_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doctor Name"
+          },
+          "clinic_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinic Name"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fields"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed"
+          },
+          "edited_by_user": {
+            "type": "boolean",
+            "title": "Edited By User"
+          },
+          "original_retained": {
+            "type": "boolean",
+            "title": "Original Retained"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "document_id",
+          "record_type",
+          "fields",
+          "confirmed",
+          "edited_by_user",
+          "original_retained"
+        ],
+        "title": "RecordItem",
+        "description": "Record item returned by GET /api/records and GET/PUT /api/records/{id} (PROVISIONAL)."
+      },
+      "RecordUpdateRequest": {
+        "properties": {
+          "record_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Date"
+          },
+          "doctor_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doctor Name"
+          },
+          "clinic_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinic Name"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fields"
+        ],
+        "title": "RecordUpdateRequest",
+        "description": "PUT /api/records/{id} request body (PROVISIONAL)."
+      },
+      "RefreshResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in"
+        ],
+        "title": "RefreshResponse",
+        "description": "POST /api/auth/refresh response body."
+      },
+      "RegisterRequest": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 10,
+            "title": "Password"
+          },
+          "date_of_birth": {
+            "type": "string",
+            "format": "date",
+            "title": "Date Of Birth"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "accepted_prototype_notice": {
+            "type": "boolean",
+            "title": "Accepted Prototype Notice"
+          },
+          "verification_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name",
+          "email",
+          "password",
+          "date_of_birth",
+          "accepted_prototype_notice"
+        ],
+        "title": "RegisterRequest",
+        "description": "POST /api/auth/register request body."
+      },
+      "RegisterResponse": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/UserSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user"
+        ],
+        "title": "RegisterResponse",
+        "description": "POST /api/auth/register response body."
+      },
+      "ReminderDefaultItem": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "title": "Record Id"
+          },
+          "drug_name": {
+            "type": "string",
+            "title": "Drug Name"
+          },
+          "dose_text": {
+            "type": "string",
+            "title": "Dose Text"
+          },
+          "start_date": {
+            "type": "string",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "as_needed": {
+            "type": "boolean",
+            "title": "As Needed"
+          },
+          "times": {
+            "items": {
+              "$ref": "#/components/schemas/ReminderTimeOut"
+            },
+            "type": "array",
+            "title": "Times"
+          }
+        },
+        "type": "object",
+        "required": [
+          "record_id",
+          "drug_name",
+          "dose_text",
+          "start_date",
+          "as_needed",
+          "times"
+        ],
+        "title": "ReminderDefaultItem",
+        "description": "Reminder default returned upon confirming a prescription document."
+      },
+      "ReminderPlanIn": {
+        "properties": {
+          "record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "drug_name": {
+            "type": "string",
+            "title": "Drug Name"
+          },
+          "dose_text": {
+            "type": "string",
+            "title": "Dose Text"
+          },
+          "start_date": {
+            "type": "string",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "as_needed": {
+            "type": "boolean",
+            "title": "As Needed",
+            "default": false
+          },
+          "times": {
+            "items": {
+              "$ref": "#/components/schemas/ReminderTimeIn"
+            },
+            "type": "array",
+            "title": "Times"
+          }
+        },
+        "type": "object",
+        "required": [
+          "drug_name",
+          "dose_text",
+          "start_date",
+          "times"
+        ],
+        "title": "ReminderPlanIn",
+        "description": "Client-provided reminder plan input."
+      },
+      "ReminderPlanOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id"
+          },
+          "drug_name": {
+            "type": "string",
+            "title": "Drug Name"
+          },
+          "dose_text": {
+            "type": "string",
+            "title": "Dose Text"
+          },
+          "start_date": {
+            "type": "string",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "as_needed": {
+            "type": "boolean",
+            "title": "As Needed"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "times": {
+            "items": {
+              "$ref": "#/components/schemas/ReminderTimeOut"
+            },
+            "type": "array",
+            "title": "Times"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "drug_name",
+          "dose_text",
+          "start_date",
+          "as_needed",
+          "active",
+          "source",
+          "times"
+        ],
+        "title": "ReminderPlanOut",
+        "description": "Server-returned reminder plan with generated ids and resolved times (PROVISIONAL)."
+      },
+      "ReminderTimeIn": {
+        "properties": {
+          "anchor": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "bedtime",
+              "custom"
+            ],
+            "title": "Anchor"
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "before",
+              "at",
+              "after"
+            ],
+            "title": "Relation"
+          },
+          "offset_minutes": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Offset Minutes"
+          },
+          "custom_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Time"
+          },
+          "days_of_week": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Of Week"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchor",
+          "relation",
+          "offset_minutes"
+        ],
+        "title": "ReminderTimeIn",
+        "description": "Client-provided reminder time slot input."
+      },
+      "ReminderTimeOut": {
+        "properties": {
+          "anchor": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "bedtime",
+              "custom"
+            ],
+            "title": "Anchor"
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "before",
+              "at",
+              "after"
+            ],
+            "title": "Relation"
+          },
+          "offset_minutes": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Offset Minutes"
+          },
+          "custom_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Time"
+          },
+          "days_of_week": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Of Week"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "resolved_time": {
+            "type": "string",
+            "title": "Resolved Time"
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchor",
+          "relation",
+          "offset_minutes",
+          "id",
+          "resolved_time"
+        ],
+        "title": "ReminderTimeOut",
+        "description": "Server-generated reminder time slot output with id and resolved_time."
+      },
+      "RemindersTodayResponse": {
+        "properties": {
+          "doses": {
+            "items": {
+              "$ref": "#/components/schemas/TodayDoseItem"
+            },
+            "type": "array",
+            "title": "Doses"
+          },
+          "as_needed": {
+            "items": {
+              "$ref": "#/components/schemas/AsNeededItem"
+            },
+            "type": "array",
+            "title": "As Needed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doses",
+          "as_needed"
+        ],
+        "title": "RemindersTodayResponse",
+        "description": "GET /api/reminders/today response."
+      },
+      "ScanAlertResponse": {
+        "properties": {
+          "alert_event_id": {
+            "type": "string",
+            "title": "Alert Event Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "notified_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notified At"
+          },
+          "contact_count": {
+            "type": "integer",
+            "title": "Contact Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_event_id",
+          "status",
+          "contact_count"
+        ],
+        "title": "ScanAlertResponse",
+        "description": "POST /api/public/emergency/{token}/scan and retry-alert response."
+      },
+      "SettingsPayload": {
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Timezone"
+          },
+          "meal_times": {
+            "$ref": "#/components/schemas/MealTimes"
+          },
+          "push_show_names": {
+            "type": "boolean",
+            "title": "Push Show Names"
+          },
+          "lab_stale_months": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Lab Stale Months",
+            "default": 6
+          }
+        },
+        "type": "object",
+        "required": [
+          "timezone",
+          "meal_times",
+          "push_show_names"
+        ],
+        "title": "SettingsPayload",
+        "description": "GET / PUT /api/settings payload."
+      },
+      "ShareCreateRequest": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "record_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Record Ids"
+          },
+          "expires_in_hours": {
+            "type": "integer",
+            "enum": [
+              24,
+              168,
+              720
+            ],
+            "title": "Expires In Hours"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "record_ids",
+          "expires_in_hours"
+        ],
+        "title": "ShareCreateRequest",
+        "description": "POST /api/shares request body."
+      },
+      "ShareCreateResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "url"
+        ],
+        "title": "ShareCreateResponse",
+        "description": "POST /api/shares response."
+      },
+      "ShareListItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "record_count": {
+            "type": "integer",
+            "title": "Record Count"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "type": "string",
+            "title": "Expires At"
+          },
+          "view_count": {
+            "type": "integer",
+            "title": "View Count"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "record_count",
+          "created_at",
+          "expires_at",
+          "view_count",
+          "status"
+        ],
+        "title": "ShareListItem",
+        "description": "GET /api/shares item."
+      },
+      "StatusResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "StatusResponse",
+        "description": "Simple status acknowledgement response (PROVISIONAL)."
+      },
+      "SuggestionActionResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "dismissed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "SuggestionActionResponse",
+        "description": "POST /api/emergency/suggestions/{id}/approve|dismiss response (PROVISIONAL)."
+      },
+      "TestAlertResponse": {
+        "properties": {
+          "alert_event_id": {
+            "type": "string",
+            "title": "Alert Event Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "contact_count": {
+            "type": "integer",
+            "title": "Contact Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_event_id",
+          "status",
+          "contact_count"
+        ],
+        "title": "TestAlertResponse",
+        "description": "POST /api/emergency/test-alert response (PROVISIONAL)."
+      },
+      "TodayDoseItem": {
+        "properties": {
+          "dose_id": {
+            "type": "string",
+            "title": "Dose Id"
+          },
+          "plan_id": {
+            "type": "string",
+            "title": "Plan Id"
+          },
+          "drug_name": {
+            "type": "string",
+            "title": "Drug Name"
+          },
+          "dose_text": {
+            "type": "string",
+            "title": "Dose Text"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "scheduled_for": {
+            "type": "string",
+            "title": "Scheduled For"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "snoozed_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snoozed Until"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dose_id",
+          "plan_id",
+          "drug_name",
+          "dose_text",
+          "label",
+          "scheduled_for",
+          "status"
+        ],
+        "title": "TodayDoseItem",
+        "description": "Scheduled dose item for GET /api/reminders/today."
+      },
+      "UserSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "date_of_birth": {
+            "type": "string",
+            "format": "date",
+            "title": "Date Of Birth"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "email",
+          "date_of_birth",
+          "phone"
+        ],
+        "title": "UserSummary",
+        "description": "Public-safe user summary returned on register and login."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VapidPublicKeyResponse": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "title": "VapidPublicKeyResponse",
+        "description": "GET /api/push/vapid-public-key response."
+      },
+      "VerificationConfirmRequest": {
+        "properties": {
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel",
+          "target",
+          "code"
+        ],
+        "title": "VerificationConfirmRequest"
+      },
+      "VerificationConfirmResponse": {
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "verification_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "verified"
+        ],
+        "title": "VerificationConfirmResponse"
+      },
+      "VerificationSendRequest": {
+        "properties": {
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel",
+          "target"
+        ],
+        "title": "VerificationSendRequest"
+      },
+      "VerificationSendResponse": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "VerificationSendResponse"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

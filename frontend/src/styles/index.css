@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--prana-primary);
+  --color-primary-dark: var(--prana-primary-dark);
+  --color-primary-soft: var(--prana-primary-soft);
+  --color-bg: var(--prana-bg);
+  --color-surface: var(--prana-surface);
+  --color-text: var(--prana-text);
+  --color-muted: var(--prana-muted);
+  --color-border: var(--prana-border);
+  --color-success: var(--prana-success);
+  --color-success-soft: var(--prana-success-soft);
+  --color-warning: var(--prana-warning);
+  --color-warning-soft: var(--prana-warning-soft);
+  --color-danger: var(--prana-danger);
+  --color-danger-soft: var(--prana-danger-soft);
+  --color-navy: var(--prana-navy);
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --prana-primary: #0E7490;
+  --prana-primary-dark: #155E75;
+  --prana-primary-soft: #ECFEFF;
+  --prana-bg: #F8FAFC;
+  --prana-surface: #FFFFFF;
+  --prana-text: #0F172A;
+  --prana-muted: #64748B;
+  --prana-border: #E2E8F0;
+  --prana-success: #16A34A;
+  --prana-success-soft: #F0FDF4;
+  --prana-warning: #D97706;
+  --prana-warning-soft: #FFFBEB;
+  --prana-danger: #B91C1C;
+  --prana-danger-soft: #FEF2F2;
+  --prana-navy: #1E3A5F;
+}
+
+.dark {
+  color-scheme: dark;
+  --prana-primary: #0891B2;
+  --prana-primary-dark: #0E7490;
+  --prana-primary-soft: #0C3547;
+  --prana-bg: #0B1120;
+  --prana-surface: #111827;
+  --prana-text: #F1F5F9;
+  --prana-muted: #94A3B8;
+  --prana-border: #1E293B;
+  --prana-success: #4ADE80;
+  --prana-success-soft: #06351D;
+  --prana-warning: #FBBF24;
+  --prana-warning-soft: #3D2006;
+  --prana-danger: #F87171;
+  --prana-danger-soft: #450A0A;
+  --prana-navy: #334155;
+}
+
+/* Dark-mode surface, border, and readable text overrides */
+.dark .bg-slate-50,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/60 {
+  background-color: #162032 !important;
+}
+.dark .bg-slate-100 {
+  background-color: #1E293B !important;
+}
+.dark .bg-slate-200 {
+  background-color: #334155 !important;
+}
+.dark .bg-slate-200\/75 {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+}
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #E2E8F0 !important;
+}
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/70:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #1E293B !important;
+}
+.dark .border-cyan-200,
+.dark .border-cyan-100 {
+  border-color: #155E75 !important;
+}
+.dark .border-green-200 {
+  border-color: #166534 !important;
+}
+.dark .border-amber-200,
+.dark .border-amber-300 {
+  border-color: #92400E !important;
+}
+.dark .border-red-200 {
+  border-color: #991B1B !important;
+}
+.dark select option {
+  background-color: #111827;
+  color: #F1F5F9;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.emergency-card-sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.wallet-card {
+  position: relative;
+  aspect-ratio: 1.586;
+  overflow: hidden;
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: #fff;
+  background: #17284d;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+.wallet-card-front {
+  padding: 18px 20px 16px;
+}
+.wallet-card-brand,
+.wallet-card-back-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wallet-card-brand strong,
+.wallet-card-back-brand strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.wallet-card-brand span:not(.wallet-card-pulse),
+.wallet-card-back-brand div > span {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+.wallet-card-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: #63a0d8;
+  color: #17284d;
+  font-size: 34px;
+  font-weight: 800;
+}
+.wallet-card-pulse {
+  transform: scaleX(1.25);
+}
+.wallet-card-front-content {
+  display: grid;
+  grid-template-columns: 1fr 126px;
+  align-items: end;
+  gap: 12px;
+  height: calc(100% - 46px);
+  padding-top: 12px;
+}
+.wallet-card-holder > span {
+  display: block;
+  color: #a9b8d1;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.wallet-card-holder > strong {
+  display: block;
+  max-width: 230px;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 21px;
+}
+.wallet-card-blood {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.wallet-card-blood b {
+  min-width: 44px;
+  border-radius: 7px;
+  background: #fff;
+  color: #17284d;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 16px;
+}
+.wallet-card-blood span {
+  color: #a9b8d1;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.wallet-card-qr {
+  text-align: center;
+}
+.wallet-card-qr img,
+.wallet-card-qr svg {
+  width: 126px;
+  height: 126px;
+  border: 5px solid #fff;
+  border-radius: 8px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.wallet-card-qr strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.wallet-card-back {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  padding: 16px 18px 12px;
+}
+.wallet-card-back-brand strong {
+  font-size: 20px;
+}
+.wallet-card-back-brand .wallet-card-logo {
+  width: 38px;
+  height: 38px;
+  font-size: 28px;
+}
+.wallet-card-back-brand div > span {
+  color: #a9b8d1;
+  font-size: 7px;
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.wallet-card-tagline {
+  align-self: center;
+  margin: 8px 0 4px;
+  font-size: 15px;
+  line-height: 1.2;
+  color: #63a0d8;
+}
+.wallet-card-tagline em,
+.wallet-card-tagline strong {
+  display: block;
+}
+.wallet-card-tagline strong {
+  color: #fff;
+}
+.wallet-card-medical {
+  position: absolute;
+  right: 18px;
+  top: 85px;
+  max-width: 38%;
+  text-align: right;
+}
+.wallet-card-medical b,
+.wallet-card-medical span {
+  display: block;
+}
+.wallet-card-medical b {
+  font-size: 11px;
+}
+.wallet-card-medical span {
+  color: #a9b8d1;
+  font-size: 8px;
+  margin-top: 2px;
+}
+.wallet-card-back-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #53627a;
+  padding-top: 8px;
+  font-size: 9px;
+}
+.wallet-card-back-footer strong {
+  font-size: 11px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .emergency-print-root,
+  .emergency-print-root * {
+    visibility: visible;
+  }
+  .emergency-print-root {
+    position: absolute;
+    inset: 8mm;
+  }
+  .emergency-card-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, 85.6mm);
+    gap: 4mm;
+  }
+  .wallet-card {
+    width: 85.6mm;
+    height: 53.98mm;
+  }
+}
